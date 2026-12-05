@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estruturando documentos com o editor de textos Libreoffice Writer · IFAL</title>
+<meta name="description" content="Trabalho final do 4º bimestre de Informática Básica: estruturar um documento mal formatado com o LibreOffice Writer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0}
+img{max-width:100%}
+:root{
+  --bg:#f3f6f2; --surface:#ffffff; --fg:#1b2a20; --muted:#5b6b60; --line:#d5ded6;
+  --accent:#1f7a43; --accent-ink:#ffffff; --cell:#fff8d6; --cell-line:#e8d98a; --warn:#a4400f;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111814; --surface:#18221c; --fg:#e4ece6; --muted:#9aaba0; --line:#2b3a31;
+  --accent:#4cc27c; --accent-ink:#0c1a11; --cell:#2e2a14; --cell-line:#5a5124; --warn:#f0965f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111814; --surface:#18221c; --fg:#e4ece6; --muted:#9aaba0; --line:#2b3a31;
+  --accent:#4cc27c; --accent-ink:#0c1a11; --cell:#2e2a14; --cell-line:#5a5124; --warn:#f0965f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:400 1.05rem/1.6 var(--f-body)}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.45rem;font-weight:800}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+.eyebrow{font:500 .78rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header{display:grid;gap:14px}
+header .lead{color:var(--muted);max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.facts div{padding:12px 14px;border-right:1px solid var(--line);display:grid;gap:2px;min-width:0}
+.facts div:last-child{border-right:0}
+.facts span{font:500 .72rem/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.facts b{font-family:var(--f-display);font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:12px 18px;border-radius:6px;border:0;font:700 1rem var(--f-body);cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.steps{display:grid;gap:0;border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden}
+.step{display:grid;grid-template-columns:52px 1fr;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.rn{font:500 .9rem var(--f-mono);color:var(--muted);background:var(--bg);border-right:1px solid var(--line);display:flex;justify-content:center;padding-top:20px}
+.sc{padding:18px 20px 20px;display:grid;gap:10px;min-width:0}
+ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+li::marker{color:var(--accent)}
+code,.file{font-family:var(--f-mono);font-size:.88em;background:var(--cell);border:1px solid var(--cell-line);padding:1px 6px;border-radius:3px;overflow-wrap:anywhere}
+.warn{color:var(--warn);font-weight:700}
+.filebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filebox .file{font-size:1rem;padding:6px 10px}
+.copy{font:700 .85rem var(--f-body);background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:4px;padding:5px 10px;cursor:pointer}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.t{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.t .n{font:500 .75rem var(--f-mono);color:var(--accent);letter-spacing:.06em}
+.t p{color:var(--muted);font-size:.95rem;line-height:1.5}
+.t a{font-weight:700;color:var(--accent);font-size:.95rem}
+section{display:grid;gap:16px}
+.note{border-left:3px solid var(--warn);padding:4px 0 4px 14px;display:grid;gap:6px}
+footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:480px){.step{grid-template-columns:38px 1fr}.sc{padding:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
+.tip .k{font:500 .72rem/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.tip p{font-size:.97rem;line-height:1.5}
+.tip ol{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:.97rem}
+.tip ol li::marker{color:var(--accent);font-weight:700}
+.links a{color:var(--accent);font-weight:700;overflow-wrap:anywhere}
+
+.themes a.t{text-decoration:none;color:inherit}
+a.t:hover{border-color:var(--accent)}
+a.t .go{font-weight:700;color:var(--accent);font-size:.95rem}
+.back{font-weight:700;color:var(--accent);text-decoration:none}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.dl .box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:10px;align-content:start}
+.dl .box p{color:var(--muted);font-size:.95rem;line-height:1.5}
+[hidden]{display:none!important}
+#home,#tema{display:grid;gap:40px}
+.rows{display:grid;gap:0;border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .n{font:500 .8rem var(--f-mono);color:var(--accent)}
+.row b{font-family:var(--f-display);font-size:1.02rem}
+.row .acts{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{padding:7px 12px;font-size:.9rem}
+.turmas{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:560px){.row{grid-template-columns:36px 1fr}.row .acts{grid-column:1 / -1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">IFAL · Informática Básica · LibreOffice Writer</div>
+  <h1>Estruturando documentos com o editor de textos Libreoffice Writer</h1>
+  <p class="lead">Trabalho final do 4º bimestre. Cada dupla ou trio recebe um documento real digitado às pressas, sem estrutura. Vocês arrumam o documento no Writer, usando o que aprenderam nos módulos 1 a 4. São três passos.</p>
+  <div class="facts">
+    <div><span>Valor</span><b>10 pontos · 4º bimestre</b></div>
+    <div><span>Grupo</span><b>Dupla ou trio</b></div>
+    <div><span>Prazo</span><b data-cfg="prazo">(em breve)</b></div>
+  </div>
+</header>
+
+<section>
+  <h2>Passo a passo</h2>
+  <div class="steps">
+    <div class="step"><div class="rn">1</div><div class="sc">
+      <h3>Vejam qual tema coube ao grupo</h3>
+      <p>Os grupos já foram definidos. Baixem a planilha da sua turma, procurem o nome da dupla ou do trio e vejam o tema e o arquivo do Writer indicados para o grupo.</p>
+      <div class="turmas" id="turmas"></div>
+    </div></div>
+
+    <div class="step"><div class="rn">2</div><div class="sc">
+      <h3>Resolvam os problemas</h3>
+      <p>Na lista abaixo, achem o tema do grupo e baixem os <b>dois arquivos</b>: o <b>PDF do estudo dirigido</b> e o <b>documento do Writer</b> que será arrumado. O estudo dirigido guia vocês, etapa por etapa, desde abrir o Writer até exportar o PDF, e mostra a pontuação de cada etapa e qual aula das apostilas estudar. Cada uma das 5 atividades vale 2,0 pontos.</p>
+      <div class="rows" id="rows"></div>
+    </div></div>
+
+    <div class="step"><div class="rn">3</div><div class="sc">
+      <h3>Entreguem</h3>
+      <ul>
+        <li>Salvem o arquivo do Writer trabalhado com o nome no padrão abaixo: turma, sobrenomes, sem espaços e sem acentos. Exportem também o PDF, com o mesmo nome.</li>
+        <li>Enviem o <b>.odt</b> e o <b>.pdf</b> pelo <b>Google Classroom</b>, na atividade <b>“Estruturando documentos corretamente com editor de textos”</b>, até o prazo.</li>
+        <li>Confiram se o envio foi concluído (aparece “Entregue” na atividade).</li>
+      </ul>
+      <div class="filebox">
+        <span class="file" id="fname">211C_Silva_Costa_TrabalhoFinal.odt</span>
+        <button class="copy" type="button" id="copybtn">Copiar modelo</button>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Dicas</h2>
+  <div class="tips">
+    <div class="tip"><div class="k">Consulta</div>
+      <p>As apostilas têm a resposta. Procurem a aula indicada em cada atividade.</p>
+      <p class="links" id="links"></p>
+    </div>
+    <div class="tip"><div class="k">Como a nota é dada</div>
+      <p>Cada atividade vale 2,0 pontos, somando 10.</p>
+      <ol>
+        <li>Resultado correto no arquivo.</li>
+        <li>Feito com o recurso certo (estilo, campo, tabela).</li>
+        <li>Apresentação limpa e legível.</li>
+        <li>Entregue no prazo.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>Prof. Christiano Rossini · IFAL Campus Maceió</footer>
+</div>
+
+<script>
+var CONFIG = {
+  prazo: "09/11",
+  base: "temas/",
+  turmas: [
+    { nome: "211C", url: "grupos/Grupos_Temas_211C.xlsx" },
+    { nome: "711C", url: "grupos/Grupos_Temas_711C.xlsx" },
+    { nome: "721C", url: "grupos/Grupos_Temas_721C.xlsx" }
+  ],
+  modulos: [
+    { nome: "Módulo 1 · Primeiros passos", url: "https://christianorossini.github.io/material-ifal/ibasica/editor-textos/apostilas/apostila_M1_LibreOffice_Writer.html" },
+    { nome: "Módulo 2 · Parágrafo, listas e página", url: "https://christianorossini.github.io/material-ifal/ibasica/editor-textos/apostilas/apostila_M2_LibreOffice_Writer.html" },
+    { nome: "Módulo 3 · Tabelas, imagens e colunas", url: "https://christianorossini.github.io/material-ifal/#informatica-basica/editor-textos/writer-tabelas-imagens-colunas" },
+    { nome: "Módulo 4 · Trabalho escolar completo", url: "https://christianorossini.github.io/material-ifal/ibasica/editor-textos/apostilas/apostila_M4_LibreOffice_Writer.html" }
+  ],
+  temas: [
+    { titulo: "Feira de Ciências", odt: "T01_Feira_de_Ciencias.odt", pdf: "T01_Feira_de_Ciencias_Estudo_Dirigido.pdf" },
+    { titulo: "Campeonato Interclasses", odt: "T02_Campeonato_Interclasses.odt", pdf: "T02_Campeonato_Interclasses_Estudo_Dirigido.pdf" },
+    { titulo: "Laboratório de Informática", odt: "T03_Laboratorio_de_Informatica.odt", pdf: "T03_Laboratorio_de_Informatica_Estudo_Dirigido.pdf" },
+    { titulo: "Guia do Calouro", odt: "T04_Guia_do_Calouro.odt", pdf: "T04_Guia_do_Calouro_Estudo_Dirigido.pdf" },
+    { titulo: "Segurança Digital", odt: "T05_Seguranca_Digital.odt", pdf: "T05_Seguranca_Digital_Estudo_Dirigido.pdf" },
+    { titulo: "Grêmio Estudantil", odt: "T06_Gremio_Estudantil.odt", pdf: "T06_Gremio_Estudantil_Estudo_Dirigido.pdf" },
+    { titulo: "Biblioteca Escolar", odt: "T07_Biblioteca_Escolar.odt", pdf: "T07_Biblioteca_Escolar_Estudo_Dirigido.pdf" },
+    { titulo: "Cantina", odt: "T08_Cantina.odt", pdf: "T08_Cantina_Estudo_Dirigido.pdf" },
+    { titulo: "Coleta Seletiva", odt: "T09_Coleta_Seletiva.odt", pdf: "T09_Coleta_Seletiva_Estudo_Dirigido.pdf" },
+    { titulo: "Horta Escolar", odt: "T10_Horta_Escolar.odt", pdf: "T10_Horta_Escolar_Estudo_Dirigido.pdf" },
+    { titulo: "Celular em Sala", odt: "T11_Celular_em_Sala.odt", pdf: "T11_Celular_em_Sala_Estudo_Dirigido.pdf" },
+    { titulo: "Bicicletário", odt: "T12_Bicicletario.odt", pdf: "T12_Bicicletario_Estudo_Dirigido.pdf" },
+    { titulo: "Visitas Técnicas", odt: "T13_Visitas_Tecnicas.odt", pdf: "T13_Visitas_Tecnicas_Estudo_Dirigido.pdf" },
+    { titulo: "Estágio e Jovem Aprendiz", odt: "T14_Estagio_e_Jovem_Aprendiz.odt", pdf: "T14_Estagio_e_Jovem_Aprendiz_Estudo_Dirigido.pdf" },
+    { titulo: "Semana Cultural", odt: "T15_Semana_Cultural.odt", pdf: "T15_Semana_Cultural_Estudo_Dirigido.pdf" }
+  ]
+};
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  document.querySelectorAll("[data-cfg]").forEach(function(el){var v=CONFIG[el.getAttribute("data-cfg")];if(v)el.textContent=v});
+  function link(cls,txt,href,dl){
+    var a=document.createElement("a");a.className=cls;
+    if(href){a.href=href;if(dl)a.setAttribute("download","");else{a.target="_blank";a.rel="noopener"}a.textContent=txt}
+    else{a.setAttribute("aria-disabled","true");a.textContent=txt+" (em breve)"}
+    return a;
+  }
+  var TU=$("#turmas");
+  CONFIG.turmas.forEach(function(t){TU.appendChild(link("btn","Turma "+t.nome,t.url,true))});
+  var R=$("#rows");
+  CONFIG.temas.forEach(function(t,i){
+    var r=document.createElement("div");r.className="row";
+    var n=document.createElement("span");n.className="n";n.textContent=String(i+1).padStart(2,"0");
+    var b=document.createElement("b");b.textContent=t.titulo;
+    var ac=document.createElement("div");ac.className="acts";
+    ac.appendChild(link("btn","Estudo dirigido (PDF)",t.pdf?CONFIG.base+t.pdf:"",true));
+    ac.appendChild(link("btn ghost","Documento (Writer)",t.odt?CONFIG.base+t.odt:"",true));
+    r.appendChild(n);r.appendChild(b);r.appendChild(ac);R.appendChild(r);
+  });
+  var L=$("#links");
+  CONFIG.modulos.forEach(function(m,i){
+    if(i)L.appendChild(document.createElement("br"));
+    var a=document.createElement("a");a.href=m.url;a.target="_blank";a.rel="noopener";a.textContent=m.nome;L.appendChild(a);
+  });
+  var b=$("#copybtn"),f=$("#fname");
+  b.addEventListener("click",function(){
+    var done=function(){b.textContent="Copiado";setTimeout(function(){b.textContent="Copiar modelo"},1500)};
+    var sel=function(){var r=document.createRange();r.selectNodeContents(f);var s=getSelection();s.removeAllRanges();s.addRange(r)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(f.textContent).then(done,sel)}else{sel()}
+  });
+})();
+</script>
+</body>
+</html>
