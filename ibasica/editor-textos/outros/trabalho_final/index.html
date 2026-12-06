@@ -201,7 +201,7 @@ var CONFIG = {
     return a;
   }
   var TU=$("#turmas");
-  CONFIG.turmas.forEach(function(t){TU.appendChild(link("btn","Turma "+t.nome,t.url,true))});
+  CONFIG.turmas.forEach(function(t){TU.appendChild(link("btn","Turma "+t.nome,t.url,false))});
   var R=$("#rows");
   CONFIG.temas.forEach(function(t,i){
     var r=document.createElement("div");r.className="row";
